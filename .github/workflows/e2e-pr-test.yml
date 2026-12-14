@@ -5,7 +5,7 @@ on:
     types: [opened, edited, reopened, synchronize, ready_for_review]
     branches:
     - 'main'
-    - 'release-1.14'
+    - 'release-*'
     paths-ignore:
     - '**/*.md'
     - 'docs/**'
