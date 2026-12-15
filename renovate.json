@@ -4,7 +4,8 @@
   "baseBranchPatterns": [
     "main",
     "release-1.13",
-    "release-1.14"
+    "release-1.14",
+    "release-1.15"
   ],
   "enabledManagers": [
     "custom.regex"
@@ -31,12 +32,32 @@
     {
       "matchBaseBranches": [
         "release-1.13",
-        "release-1.14"
+        "release-1.14",
+        "release-1.15"
       ],
       "description": "run before 6am every day",
       "schedule": [
         "* 0-5 * * *"
       ]
+    },
+    {
+      "matchDepNames": [
+        "golang"
+      ],
+      "description": "Go toolchain: offer patch bumps separately from minor bumps",
+      "separateMinorPatch": true
+    },
+    {
+      "matchDepNames": [
+        "golang"
+      ],
+      "description": "Go toolchain: patch bumps only, minor and major bumps are done by hand",
+      "matchUpdateTypes": [
+        "major",
+        "minor",
+        "digest"
+      ],
+      "enabled": false
     }
   ],
   "customManagers": [
@@ -52,6 +73,22 @@
       "depNameTemplate": "go-containerregistry/gcrane",
       "datasourceTemplate": "docker",
       "registryUrlTemplate": "https://gcr.io"
+    },
+    {
+      "customType": "regex",
+      "description": "Bump Go toolchain version in Makefile, Dockerfiles and ensure_go.sh",
+      "managerFilePatterns": [
+        "/^Makefile$/",
+        "/(^|/)Dockerfile$/",
+        "/^hack/e2e/ensure_go\\.sh$/"
+      ],
+      "matchStrings": [
+        "GO_VERSION \\?= (?<currentValue>\\d+\\.\\d+\\.\\d+)",
+        "MINIMUM_GO_VERSION=go(?<currentValue>\\d+\\.\\d+\\.\\d+)",
+        "docker\\.io/golang:(?<currentValue>\\d+\\.\\d+\\.\\d+)@(?<currentDigest>sha256:[a-f0-9]+)"
+      ],
+      "depNameTemplate": "golang",
+      "datasourceTemplate": "docker"
     }
   ]
 }
