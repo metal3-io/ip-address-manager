@@ -435,11 +435,17 @@ var _ = Describe("IPPool manager", func() {
 			},
 			expectedSize: 255,
 		}),
-		Entry("Subnet only with host bits set is normalized", testCaseGetPoolSize{
+		Entry("Subnet only with host bits set counts from the given address", testCaseGetPoolSize{
 			pool: Pool{
 				Subnet: (*IPSubnetStr)(ptr.To("192.168.0.10/24")),
 			},
-			expectedSize: 255,
+			expectedSize: 245,
+		}),
+		Entry("Small subnet with host bits set", testCaseGetPoolSize{
+			pool: Pool{
+				Subnet: (*IPSubnetStr)(ptr.To("192.168.2.2/30")),
+			},
+			expectedSize: 1,
 		}),
 		Entry("Invalid Start IP", testCaseGetPoolSize{
 			pool: Pool{

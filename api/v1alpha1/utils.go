@@ -164,13 +164,15 @@ func GetPoolSize(entry Pool) (int, error) {
 	case entry.Start != nil:
 		return 0, errors.New("pool with Start requires End or Subnet to determine size")
 	default:
-		_, ipNet, err := net.ParseCIDR(string(*entry.Subnet))
+		ipAddr, ipNet, err := net.ParseCIDR(string(*entry.Subnet))
 		if err != nil {
 			return 0, err
 		}
-		// GetIPAddress with Subnet-only maps index 0 to network+1, so the
-		// network address itself is excluded from the index space.
-		startIP = ipNet.IP
+		// GetIPAddress with Subnet-only maps index 0 to the subnet address as
+		// written plus 1. This is not always the network address, for example
+		// for 192.168.2.2/30. So count from the address as written, and exclude
+		// it, as GetIPAddress does.
+		startIP = ipAddr
 		endIP = lastIPInSubnet(ipNet)
 		inclusiveStart = false
 	}
