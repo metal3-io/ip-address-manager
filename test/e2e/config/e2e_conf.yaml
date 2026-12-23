@@ -65,21 +65,21 @@ providers:
 - name: metal3
   type: IPAMProvider
   versions:
-  # n-2: released release-1.12 provider, used as the "old" version in the upgrade test.
-  - name: "v1.12.99"
-    value: "../data/ipamprovider-metal3/overlays/v1.12"
-    type: "kustomize"
-    contract: v1beta1
-    files:
-    - sourcePath: "../data/ipamprovider-metal3/overlays/v1.12/metadata.yaml"
-      targetName: "metadata.yaml"
-  # n-1: released release-1.13 provider, used as the "old" version in the upgrade test.
-  - name: "v1.13.99"
-    value: "../data/ipamprovider-metal3/overlays/v1.13"
+  # n-2: released release-1.14 provider, used as the "old" version in the upgrade test.
+  - name: "v1.14.99"
+    value: "../data/ipamprovider-metal3/overlays/v1.14"
     type: "kustomize"
     contract: v1beta2
     files:
-    - sourcePath: "../data/ipamprovider-metal3/overlays/v1.13/metadata.yaml"
+    - sourcePath: "../data/ipamprovider-metal3/overlays/v1.14/metadata.yaml"
+      targetName: "metadata.yaml"
+  # n-1: released release-1.15 provider, used as the "old" version in the upgrade test.
+  - name: "v1.15.99"
+    value: "../data/ipamprovider-metal3/overlays/v1.15"
+    type: "kustomize"
+    contract: v1beta2
+    files:
+    - sourcePath: "../data/ipamprovider-metal3/overlays/v1.15/metadata.yaml"
       targetName: "metadata.yaml"
   # current: built from the local source tree, used everywhere as the "current" version.
   - name: "v1.16.99"

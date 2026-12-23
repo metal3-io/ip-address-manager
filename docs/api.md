@@ -159,7 +159,7 @@ clusterctl init --ipam metal3
 Install older version by specifying version number:
 
 ```bash
-clusterctl init --ipam metal3:v1.13.0
+clusterctl init --ipam metal3:v1.14.0
 ```
 
 With infrastructure provider metal3:

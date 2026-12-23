@@ -245,17 +245,17 @@ var _ = Describe("When testing IPAM provider upgrade", Label("ipam", "upgrade"),
 		Logf("Upgrade test passed: pre-upgrade IPs preserved, new allocations working")
 	}
 
-	// Test upgrade from an older release (v1.12) to current.
-	It("Should upgrade IPAM from v1.12 to current and preserve allocations", func() {
+	// Test upgrade from an older release (v1.14) to current.
+	It("Should upgrade IPAM from v1.14 to current and preserve allocations", func() {
 		// Use the .99 version available in the local artifact repository (built from
 		// release branch kustomize overlay in e2e_conf.yaml).
-		runUpgradeTest("ipam-upgrade-v1-12", "v1.12.99")
+		runUpgradeTest("ipam-upgrade-v1-14", "v1.14.99")
 	})
 
-	// Test upgrade from an older release (v1.13) to current.
-	It("Should upgrade IPAM from v1.13 to current and preserve allocations", func() {
+	// Test upgrade from an older release (v1.15) to current.
+	It("Should upgrade IPAM from v1.15 to current and preserve allocations", func() {
 		// Use the .99 version available in the local artifact repository (built from
 		// release branch kustomize overlay in e2e_conf.yaml).
-		runUpgradeTest("ipam-upgrade-v1-13", "v1.13.99")
+		runUpgradeTest("ipam-upgrade-v1-15", "v1.15.99")
 	})
 })
